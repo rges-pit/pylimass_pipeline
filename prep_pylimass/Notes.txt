@@ -1,0 +1,8 @@
+Primary Author Contact: S. Terry
+
+Below is a description of the prep_pylimass files.
+
+hdf5_to_pylimass.ipynb: This is the single python notebook that should be run start-to-finish in this directory.
+It reads the output hdf5 from the ../prep_catalog/ directory, checks parameters, creates relevant figures, makes cuts 
+on 'luminous' vs. 'dark' lenses (if necessary), and saves output in properly formatted files that the run_pylimass/ 
+directory expects.

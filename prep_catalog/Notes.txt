@@ -1,0 +1,24 @@
+Primary Author Contact: H. Verma
+
+Below is a description of the prep_catalog files.
+
+AddingElongCDCScolumnsMultipleFiles.ipynb: This is the main notebook, the user should 
+provide the paths of the input hdf5 file(s) and the path of the output hdf5 file with the new columns added.
+
+AddingColumnsUtility.py: The above notebook uses all the functions defined in this code.
+
+	process_hdf5_with_lens_flux_analysis() takes an hdf5 file as input and returns a new hdf5 file with the additional columns added.
+	Example function with appropriate flags is process_hdf5_with_lens_flux_analysis(input_h5_path, output_h5_path, Tmax=2010, overwrite=True, background=False, cutout=5):
+	The following parameters can be left at the default values:
+		Tmax=2010: the maximum time baseline for the GBTDS survey
+		background=False: we do not consider the blending or any background effect
+		cutout=5: size of the cutout
+	If we are working with Pandas dataframes (df), we can use the following functions:
+		df = prepare_for_LensFluxAnalysis(df, Tmax=Tmax, key=key, background=background, cutout=cutout)
+		df = add_cdcs_error_columns(df, key=key)
+
+RomanLib.py: This file contains information about the Roman detector properties and 
+analytic estimate of errors using image-elongation (IE) and color-dependent centroid shift (CDCS)
+
+WFIRST6-72.weather:
+

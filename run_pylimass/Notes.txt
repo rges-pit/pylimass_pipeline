@@ -1,0 +1,20 @@
+Primary Author Contact: S. Terry
+
+Below is a description of the run_pylimass files.
+
+run_stars.py: This will run pyLIMASS on the luminous lens events using multiprocessing. The function main() has hard-coded 'num_processes = 8' 
+to divide the events array into 8 chunks to be run in parallel. Depending on machine specifications, num_processes can be inreased or decreased.
+
+run_darks.py: Same functionality as run_stars, but for the dark lens events. Note some observables are commented out, as they cannot be estimated 
+for dark lenses (lens magnitude, mu_rel).
+
+run_both.sh: A simple shell script that will execute both run scripts in sequence. An example use of this shell script is:
+	$ caffeinate ./run_both.sh
+
+	Caffeinate is useful if running on a personal machine that will prevent the code pausing during sleep or idle machine states.
+
+
+The sub-directories koshimoto_Ds/ and synthpop_Ds/ hold files giving the distribution of source distances generated from each respective galactic 
+model. The files in these directories are labeled 'Field*.dat', with field numbers corresponding to the field number designation given in the GULLS simulations.
+Near the start of the process_rows() function in the run_stars and run_darks scripts, the user can uncomment one of two rows in order to select which galactic 
+model to generate the source distance distribution from.
