@@ -249,7 +249,7 @@ def process_rows(sub_array, start_index):
         SLP.bounds[7] = [0,15] # Bounds on source Av extinction.
         SLP.bounds[8] = [0.07,1.65] #Bounds on lens mass (required for dark lenses).
 
-        SLP.update_priors()
+        #SLP.update_priors() #Be careful with this, it resets previously established priors to uniform or other defaults.
 
         res = SLP.de(popsize=9) ### Initial guess
         #breakpoint()

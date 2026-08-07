@@ -249,7 +249,7 @@ def process_rows(sub_array, start_index):
         SLP.priors[1] = PDF_distance #Prior from PopSynth or Koshimoto distribution set up earlier.
         SLP.bounds[7] = [0,15] # Hard boundaries on source Av extinction.
 
-        SLP.update_priors()
+        #SLP.update_priors() #Be careful with this, it resets previously established priors to uniform or other defaults.
 
         res = SLP.de(popsize=9) ### Initial guess
         #breakpoint()
